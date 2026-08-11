@@ -1,0 +1,53 @@
+This Is For Educational Purpose Only
+
+# SSH Brute Force Attack Lab — Windows 11 to Kali Linux VM
+
+## 📌 Overview
+This project documents a controlled brute-force authentication attack performed in a personal home lab.
+The goal was to understand how brute-force attacks work, how tools like Hydra are used, and how to defend against them (rate limiting, fail2ban, key-based auth, etc.).
+
+⚠️ **Disclaimer:** This test was conducted entirely on systems I own and control (a personal Kali Linux virtual machine). No third-party systems were targeted. This repo is for educational purposes only.
+
+## 🖥️ Lab Setup
+- **Attacker Machine:** Windows 11 (host)
+- **Target Machine:** Kali Linux (VM — VirtualBox/VMware)
+- **Network:** Host-only / NAT network (isolated from external traffic)
+- **Service Targeted:** SSH (port 22)
+- **Tool Used:** Hydra
+
+## 🎯 Objective
+- Demonstrate how a dictionary/brute-force attack against SSH login works
+- Understand attacker methodology
+- Explore mitigation techniques (fail2ban, account lockout, strong passwords, SSH key auth)
+
+## 🛠️ Steps Performed
+
+### 1. Environment Preparation
+- Installed Kali Linux as a VM
+- Enabled SSH service on Kali (`sudo systemctl start ssh`)
+- Verified target IP with `ip a`
+
+### 2. Reconnaissance
+- Confirmed SSH port open using Nmap <Ip address>
+
+### 3. Wordlist Preparation
+- Used a sample wordlist (e.g., `rockyou.txt` or a custom test list)
+
+### 4. Attack Execution
+
+### 5. Results
+- [Describe outcome — e.g., "Successfully identified the test credential after N attempts" or include a screenshot/log excerpt]
+
+## 🛡️ Mitigation & Lessons Learned
+- Implement **fail2ban** to block IPs after repeated failed attempts
+- Disable password authentication; use **SSH key-based auth**
+- Use strong, non-dictionary passwords
+- Enable **rate limiting / account lockout policies**
+- Monitor logs (`/var/log/auth.log`) for repeated failed login attempts
+
+## 📚 References
+- [Hydra GitHub](https://github.com/vanhauser-thc/thc-hydra)
+- [OWASP Brute Force Attack Guide](https://owasp.org/www-community/attacks/Brute_force_attack)
+
+## ⚖️ Ethical Note
+This lab was performed only against a self-hosted, isolated virtual machine for learning purposes. Unauthorized brute-force attacks against systems you don't own or have explicit permission to test are illegal.
